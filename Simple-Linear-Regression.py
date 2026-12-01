@@ -81,3 +81,26 @@ print('RMSE: %.3f' % rmse(y, predicted))
 # Display regression coefficients
 b0, b1 = coefficients(data)
 print('Coefficients: B0 = %.3f, B1 = %.3f' % (b0, b1))
+
+# Draw regression graph
+plt.scatter(x, y, color='blue', label='Actual Data')
+
+# Draw regression line
+plt.plot(x, predicted, color='red', label='Regression Line')
+
+# Mark intercept
+plt.scatter(0, b0, color='green', label='Intercept')
+
+# Show slope
+plt.plot([2, 3], [b0 + b1*2, b0 + b1*2],
+         'g--')
+plt.plot([3, 3], [b0 + b1*2, b0 + b1*3],
+         'g--', label='Slope')
+
+# Graph details
+plt.xlabel('X')
+plt.ylabel('Y')
+plt.title('Simple Linear Regression')
+plt.legend()
+plt.grid(True)
+plt.show()
